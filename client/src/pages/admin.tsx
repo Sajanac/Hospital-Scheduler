@@ -16,10 +16,11 @@ import { useTheme } from "@/components/ThemeProvider";
 import { PerplexityAttribution } from "@/components/PerplexityAttribution";
 import {
   ChevronLeft, ChevronRight, Plus, Trash2, Edit, Moon, Sun, Eye,
-  UserPlus, X, GripVertical, Calendar as CalIcon
+  UserPlus, X, GripVertical, Calendar as CalIcon, LogOut
 } from "lucide-react";
 import { format, addDays, startOfWeek, endOfWeek, eachDayOfInterval, addWeeks, subWeeks, isSameDay, parseISO } from "date-fns";
 import { Link } from "wouter";
+import { useAdminAuth } from "@/components/AdminAuthGate";
 
 function getDateStr(d: Date): string {
   return format(d, "yyyy-MM-dd");
@@ -32,6 +33,7 @@ function getDayLabel(d: Date): string {
 export default function AdminPage() {
   const { theme, toggleTheme } = useTheme();
   const { toast } = useToast();
+  const { onLogout } = useAdminAuth();
   const [currentWeekStart, setCurrentWeekStart] = useState(() => startOfWeek(new Date(), { weekStartsOn: 1 }));
   const [dragStaff, setDragStaff] = useState<Staff | null>(null);
   const [showAddStaff, setShowAddStaff] = useState(false);
@@ -201,6 +203,10 @@ export default function AdminPage() {
           </Link>
           <Button variant="ghost" size="icon" onClick={toggleTheme} data-testid="button-toggle-theme" className="h-8 w-8">
             {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </Button>
+          <Button variant="ghost" size="sm" onClick={onLogout} data-testid="button-admin-logout" className="text-muted-foreground hover:text-destructive">
+            <LogOut className="w-3.5 h-3.5 mr-1.5" />
+            Logout
           </Button>
         </div>
       </header>

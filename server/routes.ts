@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertStaffSchema, insertRotationSchema, insertShiftSchema } from "@shared/schema";
+import { loginHandler, logoutHandler, checkAuthHandler, requireAdmin } from "./auth";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -10,6 +11,16 @@ export async function registerRoutes(
 
   // Seed default data on startup
   await storage.seed();
+
+  // ── Auth ──
+  app.post("/api/auth/login", loginHandler);
+  app.post("/api/auth/logout", logoutHandler);
+  app.get("/api/auth/check", checkAuthHandler);
+
+  // Protect all data routes — GET passes through, POST/PATCH/DELETE require admin
+  app.use("/api/staff", requireAdmin);
+  app.use("/api/rotations", requireAdmin);
+  app.use("/api/shifts", requireAdmin);
 
   // ── Staff ──
   app.get("/api/staff", async (_req, res) => {

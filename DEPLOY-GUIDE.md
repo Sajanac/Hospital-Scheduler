@@ -56,7 +56,7 @@ git push -u origin main
 
 ---
 
-## Step 4: Configure Build Settings
+## Step 4: Configure Build Settings & Admin Password
 
 Railway should auto-detect these, but verify in your service settings:
 
@@ -64,6 +64,14 @@ Railway should auto-detect these, but verify in your service settings:
 - **Start Command**: `npm run start`
 
 These are already configured in `package.json`.
+
+### Set Admin Password
+
+1. In your Railway service, go to **Variables**
+2. Click **"+ New Variable"**
+3. Add: `ADMIN_PASSWORD` = `your-secure-password-here`
+
+> **Important:** Choose a strong password. Anyone with this password can add/edit/delete shifts and staff. If you don't set this, it defaults to `admin` — change it before sharing with your team.
 
 ---
 
@@ -109,15 +117,15 @@ Send your team the URL. They can:
 
 ### Quick Links to Share
 
-- **Admin Dashboard** (for you): `https://YOUR-URL.up.railway.app`
-- **Staff View** (for the team): `https://YOUR-URL.up.railway.app/#/view`
+- **Admin Dashboard** (for you, password-protected): `https://YOUR-URL.up.railway.app`
+- **Staff View** (for the team, no login needed): `https://YOUR-URL.up.railway.app/#/view`
 
 ---
 
 ## How It Works Day-to-Day
 
 ### As the schedule admin (you):
-1. Open the Admin Dashboard
+1. Open the Admin Dashboard and enter your admin password
 2. Drag staff names from the sidebar onto the calendar grid
 3. Click any shift to edit it, toggle "Extra Shift", or reassign
 4. Changes are saved instantly to the database

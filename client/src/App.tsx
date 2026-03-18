@@ -8,11 +8,20 @@ import NotFound from "@/pages/not-found";
 import AdminPage from "@/pages/admin";
 import StaffViewPage from "@/pages/staff-view";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { AdminAuthGate } from "@/components/AdminAuthGate";
+
+function ProtectedAdminPage() {
+  return (
+    <AdminAuthGate>
+      <AdminPage />
+    </AdminAuthGate>
+  );
+}
 
 function AppRouter() {
   return (
     <Switch>
-      <Route path="/" component={AdminPage} />
+      <Route path="/" component={ProtectedAdminPage} />
       <Route path="/view" component={StaffViewPage} />
       <Route component={NotFound} />
     </Switch>
